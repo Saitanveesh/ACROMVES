@@ -1,27 +1,31 @@
-# ACROM Vessel
+# ACROM Vessel Command
 
-Maritime operational intelligence for civilian vessel operators, research teams and environmental monitoring.
+Maritime vessel-health and operations monitoring interface.
 
-## Current release: v0.1 — Maritime Command
-A browser-based, read-only simulation of a shore operations workspace. Open `index.html` locally (no dependencies), or serve locally:
+## v0.2 — Command dashboard engineering demonstrator
 
-```sh
+A desktop-first, three-column dashboard based on the approved visual reference: dark maritime styling, vessel camera panel, schematic display, digital instruments, propulsion, attitude, network diagnostics, power, and event history.
+
+### Run locally
+
+```powershell
+git clone https://github.com/Saitanveesh/ACROMVES.git
+cd ACROMVES
 python -m http.server 8000
 ```
 
-Visit http://localhost:8000.
+Open http://localhost:8000. For an existing clone, run `git pull origin main` first. No package installation is needed.
 
-### Implemented
-- Overview with synthetic sensor telemetry and illustrative survey-area display
-- Connectivity diagnostics, interruption injection and stale-data age
-- Vessel health and environment integration status
-- In-memory event history with JSON export
-- Pause and resume simulation; responsive desktop/mobile layout
+### Demonstration workflow
 
-### Not implemented
-Real vessel telemetry, geographic charts, AIS, video streaming, physical control, authentication, persistence, external networking, deployed hosting, or hardware integration. All readings are synthetic. The illustration is not a navigation chart. Do not use this software for actual navigation or safety-critical decisions.
+1. Observe synthetic telemetry, gauges and rolling trend graphs.
+2. Pause and resume the simulator.
+3. Inject a simulated link interruption; inspect sample age, stale-data warnings and missing chart samples. Restore the simulated link.
+4. Load a local video recording and expand the camera panel. No file is uploaded.
+5. Inspect the module information dialogs and export the session event log as JSON.
 
-## Product direction
-Start with shore-side vessel monitoring and maintenance visibility. Validate customer demand before selecting vessel hardware. Candidate pilot: environmental research or water-quality monitoring with a crewed or supervised test platform. 5G is a candidate transport, not a guaranteed offshore service.
+### Scope and limitations
 
-See [development plan](docs/ROADMAP.md) for release gates and validation.
+All vessel telemetry and network metrics are synthetic. The initial camera view is an illustration, not footage. The schematic is fictional and is not a navigational chart. No live hardware, network controllers, remote actuation, actual vessel tracking, authentication, certified security, or production backend is implemented. Module dialogs describe integration status rather than representing completed standalone subsystems. Event history is held in memory only. Not approved for navigation or safety-critical use.
+
+See [development roadmap](docs/ROADMAP.md) for proposed release gates. The UI is an engineering demonstrator, not an operationally certified product.
