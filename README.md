@@ -1,31 +1,37 @@
 # ACROM Vessel Command
 
-Maritime vessel-health and operations monitoring interface.
+Read-only battery-electric vessel monitoring engineering demonstrator.
 
-## v0.2 — Command dashboard engineering demonstrator
+## v0.3 — Unified command console
 
-A desktop-first, three-column dashboard based on the approved visual reference: dark maritime styling, vessel camera panel, schematic display, digital instruments, propulsion, attitude, network diagnostics, power, and event history.
+Desktop viewport layout with one command enclosure, compact instrumentation, battery and electrical monitoring, recorded video playback, acquisition controls, and communications diagnostics. Smaller displays use a scrolling responsive layout.
 
-### Run locally
+### Run
+
+For an existing clone, stop the previous server using Ctrl+C, then:
 
 ```powershell
-git clone https://github.com/Saitanveesh/ACROMVES.git
-cd ACROMVES
-python -m http.server 8000
+git pull origin main
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://localhost:8000. For an existing clone, run `git pull origin main` first. No package installation is needed.
+Open http://127.0.0.1:8000 and press Ctrl+F5 if needed. No package installation.
 
-### Demonstration workflow
+### Available functions
 
-1. Observe synthetic telemetry, gauges and rolling trend graphs.
-2. Pause and resume the simulator.
-3. Inject a simulated link interruption; inspect sample age, stale-data warnings and missing chart samples. Restore the simulated link.
-4. Load a local video recording and expand the camera panel. No file is uploaded.
-5. Inspect the module information dialogs and export the session event log as JSON.
+- Fullscreen console and module selection.
+- Synthetic battery state of charge, voltage, temperature, power and calculated current (P/V).
+- Synthetic electric propulsion measurements, attitude instruments and rolling graphs.
+- Pause/resume acquisition, inject an interruption and restore the synthetic stream; stale data and graph gaps are identified.
+- Load, clear and expand a local video recording; files stay in the browser.
+- Export the most recent 3,600 synthetic telemetry records as CSV and session events as JSON.
 
-### Scope and limitations
+### Verification
 
-All vessel telemetry and network metrics are synthetic. The initial camera view is an illustration, not footage. The schematic is fictional and is not a navigational chart. No live hardware, network controllers, remote actuation, actual vessel tracking, authentication, certified security, or production backend is implemented. Module dialogs describe integration status rather than representing completed standalone subsystems. Event history is held in memory only. Not approved for navigation or safety-critical use.
+JavaScript syntax, literal DOM references, initialization and simulated pause/resume/interruption/recovery were checked with a minimal DOM harness. Actual browser rendering and hardware testing remain pending.
 
-See [development roadmap](docs/ROADMAP.md) for proposed release gates. The UI is an engineering demonstrator, not an operationally certified product.
+### Limitations
+
+All measurements are synthetic; the electrical model is illustrative, not a validated BMS or battery discharge model. No live vessel, real camera stream, navigation data, physical control, authenticated backend or security certification is provided. The schematic is fictional and not suitable for navigation. Event and telemetry records are held in memory only. Security status and diagnostics dialogs disclose integration limitations.
+
+See [roadmap](docs/ROADMAP.md).
