@@ -1,5 +1,11 @@
 # ACROM Vessel Command
 
+<!-- project-brief -->
+**Maritime systems / monitoring** · `Interface demonstrator`
+
+Read-only synthetic instrumentation; no live vessel or physical control.
+<!-- /project-brief -->
+
 Read-only battery-electric vessel monitoring engineering demonstrator.
 
 ## v0.3 — Unified command console
